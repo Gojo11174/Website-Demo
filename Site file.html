@@ -1,0 +1,754 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Elysium | Virtual Sandbox</title>
+    <!-- Classy Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-primary: #0a0b0e;
+            --bg-card: rgba(18, 20, 29, 0.75);
+            --bg-card-hover: rgba(28, 31, 45, 0.85);
+            --gold-primary: #d4af37;
+            --gold-gradient: linear-gradient(135deg, #f7e092 0%, #d4af37 50%, #997b19 100%);
+            --text-main: #f0f2f5;
+            --text-muted: #9ba1b0;
+            --border-glass: rgba(212, 175, 55, 0.2);
+            --border-subtle: rgba(255, 255, 255, 0.07);
+            --glow: 0 0 25px rgba(212, 175, 55, 0.15);
+            --transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-primary);
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(57, 0, 46, 0.727) 0%, transparent 40%),
+                radial-gradient(circle at 90% 80%, rgba(58, 0, 80, 0.868) 0%, transparent 50%);
+            color: var(--text-main);
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* Custom Classy Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--bg-primary);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(212, 175, 55, 0.3);
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--gold-primary);
+        }
+
+        h1, h2, h3, .brand, .serif {
+            font-family: 'Playfair Display', serif;
+            letter-spacing: 0.5px;
+        }
+
+        /* Glassmorphism Card Style */
+        .glass-card {
+            background: var(--bg-card);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 2px solid var(--border-subtle);
+            border-radius: 20px;
+            padding: 28px;
+            transition: var(--transition);
+            box-shadow: 0 8px 32px 0 rgba(55, 0, 52, 0.726);
+        }
+        .glass-card:hover {
+            border-color: var(--border-glass);
+            transform: translateY(-4px);
+            box-shadow: var(--glow);
+        }
+
+        /* Navigation Bar */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 20px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            backdrop-filter: blur(15px);
+            background: rgba(31, 32, 35, 0.2);
+            border-bottom: 1px solid var(--border-subtle);
+            z-index: 1000;
+        }
+        .brand {
+            font-size: 1.6rem;
+            font-weight: 700;
+            background: var(--gold-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            cursor: pointer;
+        }
+        .nav-links {
+            display: flex;
+            gap: 25px;
+            align-items: center;
+        }
+        .nav-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.95rem;
+            transition: var(--transition);
+        }
+        .nav-links a:hover {
+            color: var(--gold-primary);
+        }
+
+        /* Buttons */
+        .btn {
+            background: transparent;
+            color: var(--gold-primary);
+            border: 1px solid var(--gold-primary);
+            padding: 10px 22px;
+            border-radius: 30px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+        }
+        .btn:hover {
+            background: var(--gold-gradient);
+            color: #0a0b0e;
+            box-shadow: 0 0 15px rgba(212, 175, 55, 0.4);
+            transform: translateY(-2px);
+        }
+        .btn-filled {
+            background: var(--gold-gradient);
+            color: #0a0b0e;
+            border: none;
+            font-weight: 600;
+        }
+        .btn-filled:hover {
+            opacity: 0.9;
+        }
+
+        /* Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 120px 24px 60px;
+        }
+
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            padding: 60px 0 80px;
+        }
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 15px;
+            line-height: 1.2;
+        }
+        .hero span {
+            background: var(--gold-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .hero p {
+            color: var(--text-muted);
+            font-size: 1.15rem;
+            max-width: 650px;
+            margin: 0 auto 30px;
+        }
+        .hero-actions {
+            display: flex;
+            justify-content: center;
+            gap: 16px;
+        }
+
+        /* Dashboard Grid */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 24px;
+            margin-bottom: 24px;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        .section-header h3 {
+            font-size: 1.4rem;
+            color: var(--gold-primary);
+        }
+
+        /* Interactive Quote Widget */
+        .quote-box {
+            min-height: 140px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        .quote-text {
+            font-size: 1.25rem;
+            font-style: italic;
+            margin-bottom: 10px;
+            line-height: 1.5;
+        }
+        .quote-author {
+            font-size: 0.85rem;
+            color: var(--gold-primary);
+            text-align: right;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Motivation Window */
+        .motivation-window {
+            background: linear-gradient(145deg, rgba(212, 175, 55, 0.05) 0%, rgba(18, 20, 29, 0.8) 100%);
+            border: 1px dashed var(--border-glass);
+            border-radius: 16px;
+            padding: 20px;
+            margin-top: 15px;
+            position: relative;
+        }
+        .motivation-tag {
+            position: absolute;
+            top: -12px;
+            left: 20px;
+            background: var(--gold-primary);
+            color: #0a0b0e;
+            font-size: 0.7rem;
+            font-weight: 700;
+            padding: 2px 10px;
+            border-radius: 10px;
+            text-transform: uppercase;
+        }
+
+        /* Game Arena */
+        .game-screen {
+            background: rgba(10, 11, 14, 0.6);
+            border: 1px solid var(--border-subtle);
+            border-radius: 14px;
+            height: 180px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            position: relative;
+            user-select: none;
+            transition: var(--transition);
+        }
+        .game-screen.active {
+            background: rgba(46, 204, 113, 0.15);
+            border-color: #2ecc71;
+        }
+        .game-target {
+            width: 45px;
+            height: 45px;
+            background: var(--gold-gradient);
+            border-radius: 50%;
+            position: absolute;
+            box-shadow: 0 0 15px var(--gold-primary);
+            display: none;
+        }
+
+        /* Feature Builder Section */
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            row-gap: 24px;
+            column-gap: 20px;
+            gap: 20p;
+            margin-left: 50px;
+            margin-top: 20px;
+        }
+        .feature-card {
+            border-left: 3px solid var(--gold-primary);
+        }
+
+        /* Modals */
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(10px);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        .modal.show {
+            display: flex;
+            opacity: 1;
+        }
+        .modal-content {
+            max-width: 500px;
+            width: 90%;
+            position: relative;
+            animation: modalPop 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        @keyframes modalPop {
+            from { transform: scale(0.9); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+        .close-btn {
+            position: absolute;
+            top: 20px;
+            right: 25px;
+            background: transparent;
+            border: none;
+            color: var(--text-muted);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+        .close-btn:hover { color: var(--gold-primary); }
+
+        /* Form Inputs */
+        input, textarea {
+            width: 100%;
+            padding: 12px;
+            background: rgba(10, 11, 14, 0.8);
+            border: 1px solid var(--border-subtle);
+            border-radius: 8px;
+            color: var(--text-main);
+            margin-bottom: 14px;
+            font-family: inherit;
+        }
+        input:focus, textarea:focus {
+            outline: none;
+            border-color: var(--gold-primary);
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 40px 0;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            border-top: 1px solid var(--border-subtle);
+            margin-top: 60px;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.3rem; }
+            .nav-links { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Sticky Classy Nav -->
+    <nav>
+        <div class="brand">ELYSIUM</div>
+        <div class="nav-links">
+            <a href="#quotes">Quotes</a>
+            <a href="#motivation">Flow</a>
+            <a href="#games">duel</a>
+            <a href="#features">Features</a>
+            <a href="#crsh">Find a match?</a>
+        </div>
+        <div>
+            <button class="btn" onclick="toggleModal('aboutModal')">Who am I?</button>
+        </div>
+    </nav>
+
+    <!-- Main Container -->
+    <div class="container">
+
+        <!-- Hero Section -->
+        <section class="hero">
+            <h1 class="serif">Sin Prisa, <span>Siempre</span></h1>
+            <p>A virtual Utopia for aspiring Dreamers to release their Imagination and creativity.The Elysium is open to all closed to none.</p>
+            <div class="hero-actions">
+                <a href="#games" class="btn btn-filled">Game kalikan ithil amarthuka :) </a>
+                <button class="btn" onclick="toggleModal('addFeatureModal')">+ Add Feature</button>
+                <button class="btn btn-filled" onclick="window.location.href='https://share.google/ggAHpUGHMgekSHh96'" >Don't click this :(</button>
+            </div>
+        </section>
+
+        <!-- Grid: Quotes & Motivation Window -->
+        <div class="grid-2">
+            <!-- Quotes Engine -->
+            <div class="glass-card" id="quotes">
+                <div class="section-header">
+                    <h3>Words Of Wisdom</h3>
+                    <button class="btn" onclick="nextQuote()">Próximo</button>
+                </div>
+                <div class="quote-box">
+                    <p class="quote-text serif" id="quote-display">"Simplicity is the ultimate sophistication."</p>
+                    <p class="quote-author" id="author-display">— Leonardo da Vinci</p>
+                </div>
+            </div>
+
+            <!-- Motivation Window -->
+            <div class="glass-card" id="motivation">
+                <div class="section-header">
+                    <h3>Wisdom Vault</h3>
+                    <button class="btn" onclick="nextMotivation()">Awake me</button>
+                </div>
+                <p style="color: var(--text-muted); font-size: 0.9rem;">Fresh perspective for focus, ambition, and inner drive:</p>
+                <div class="motivation-window">
+                    <span class="motivation-tag">wake up from previous self to a fresh you</span>
+                    <h4 id="motivation-title" style="margin-bottom: 6px; color: var(--gold-primary);">The 1% Rule</h4>
+                    <p id="motivation-body" style="font-size: 0.9rem; color: #d0d4dc;">
+                        You do not need massive changes overnight. Getting 1% better each day compounds into extraordinary results over a year.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Grid: Game Section & Extensible Hub -->
+        <div class="grid-2">
+            <!-- Game Arena -->
+                           <!-- Upgraded Reflex & Reaction Arena -->
+            <div class="glass-card" id="games">
+                <div class="section-header">
+                    <h3>Reflex & Speed Arena</h3>
+                    <div style="display: flex; gap: 15px; font-size: 0.85rem;">
+                        <span style="color: var(--gold-primary);">High Score: <strong id="best-score-display">0</strong></span>
+                        <span style="color: #2ecc71;">Best RT: <strong id="best-rt-display">--</strong> ms</span>
+                    </div>
+                </div>
+
+                <!-- Stats HUD -->
+                <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 12px; text-align: center;">
+                    <div style="background: rgba(0,0,0,0.3); padding: 8px; border-radius: 8px; border: 1px solid var(--border-subtle);">
+                        <small style="color: var(--text-muted); display:block;">Time Left</small>
+                        <span id="game-timer" style="font-weight: 700; color: #ff5252; font-size: 1.1rem;">15.0s</span>
+                    </div>
+                    <div style="background: rgba(0,0,0,0.3); padding: 8px; border-radius: 8px; border: 1px solid var(--border-subtle);">
+                        <small style="color: var(--text-muted); display:block;">Current Score</small>
+                        <span id="current-score" style="font-weight: 700; color: var(--gold-primary); font-size: 1.1rem;">0</span>
+                    </div>
+                    <div style="background: rgba(0,0,0,0.3); padding: 8px; border-radius: 8px; border: 1px solid var(--border-subtle);">
+                        <small style="color: var(--text-muted); display:block;">Last Reaction</small>
+                        <span id="last-rt" style="font-weight: 700; color: var(--text-main); font-size: 1.1rem;">-- ms</span>
+                    </div>
+                </div>
+
+                <!-- Interactive Game Screen -->
+                <div class="game-screen" id="game-arena" style="height: 550px; position: relative; overflow: hidden;">
+                    <div id="game-overlay" style="text-align: center;">
+                        <p id="game-prompt" style="color: var(--text-muted); font-size: 0.9rem;">I challenge to a 15 seconds reflex speed duel,accept if you have the guts .</p>
+                        <span id="rank-badge" style="font-size: 0.8rem; color: var(--gold-primary); display:block; margin-top: 5px;"></span>
+                    </div>
+                    <div class="game-target" id="gold-target" style="width: 38px; height: 38px; cursor: crosshair; transition: transform 0.1s ease;"></div>
+                </div>
+
+                <!-- Controls -->
+                <div style="margin-top: 15px; display: flex; justify-content: space-between; align-items: center;">
+                    <div style="display: flex; gap: 8px;">
+                        <button class="btn btn-filled" id="start-game-btn" onclick="startGame()">I Accept</button>
+                        <button class="btn" onclick="resetGameData()">Rebirth</button>
+                    </div>
+                    <small id="game-status-msg" style="color: var(--text-muted); font-size: 0.75rem;">your records aint going nowhere lad,persistant records are enabled</small>
+                </div>
+            </div>
+                </div>
+              
+            </div>
+
+            <div class="feature-grid" id="custom-feature-container">
+                <!-- Initial Built-in Features -->
+                <div class="glass-card feature-card">
+                    <h4 style="color: var(--gold-primary); margin-bottom: 8px;">Focus Timer</h4>
+                    <p style="color: var(--text-muted); font-size: 0.85rem;">Adyam padi ..pinne mathi kali.</p>
+                </div>
+                <div class="glass-card feature-card">
+                    <h4 style="color: var(--gold-primary); margin-bottom: 8px;">Journal Vault</h4>
+                    <p style="color: var(--text-muted); font-size: 0.85rem;">Under construction don't worry you won't be disappointed .</p>
+                </div>
+            
+                 <div class="glass-card feature-card" id="crsh" onclick="window.location.href='file:///C:/Users/My%20PC/OneDrive/crushed/public/index.html'" >
+                 <h4 style="color: var(--gold-primary); margin-bottom: 8px;">crush?</h4>
+                    <p style="color: var(--text-muted); font-size: 0.85rem;">find your match .</p>
+             </div>
+            </div>
+            
+        </section>
+
+    </div>
+
+    <!-- About Me Modal -->
+    <div class="modal" id="aboutModal">
+        <div class="glass-card modal-content">
+            <button class="close-btn" onclick="toggleModal('aboutModal')">&times;</button>
+            <h2 class="serif" style="color: var(--gold-primary); margin-bottom: 8px;">Who am I?</h2>
+            <p style="font-size: 0.9rem; color: var(--gold-primary); margin-bottom: 16px;">A random kid with a bit of curiosity</p>
+            <p style="color: var(--text-muted); font-size: 0.95rem; margin-bottom: 16px;">i Welcome you to my elysium here where all imagination can attain life as much as you please for the rise of great minds
+            <div style="background: rgba(0,0,0,0.3); padding: 14px; border-radius: 10px; margin-bottom: 16px;">
+                <p style="font-size: 0.85rem;"><strong>This is just some creation from my own personal boredome.as it is ,it have no specific reason.I request you to make urself comfortable</strong> </p>
+                <p style="font-size: 0.85rem; margin-top: 4px;"><strong>Philosophy:</strong> Respectfully.. Do smtg worth your time .</p>
+            </div>
+            <button class="btn btn-filled" style="width: 100%; justify-content: center;" onclick="toggleModal('aboutModal')">Poda patti...</button>
+        </div>
+    </div>
+
+    <!-- Add Feature Modal -->
+    <div class="modal" id="addFeatureModal">
+        <div class="glass-card modal-content">
+            <button class="close-btn" onclick="toggleModal('addFeatureModal')">&times;</button>
+            <h3 class="serif" style="color: var(--gold-primary); margin-bottom: 14px;">Add New Feature Card</h3>
+            <input type="text" id="feature-title" placeholder="Feature Title (e.g. Habit Tracker)" />
+            <textarea id="feature-desc" rows="4" placeholder="Brief feature description..."></textarea>
+            <button class="btn btn-filled" style="width: 100%; justify-content: center;" onclick="addNewFeature()">Add to Dashboard</button>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Prime Elysium. Crafted in Elegance.</p>
+    </footer>
+
+    <!-- JavaScript Logic -->
+    <script>
+        /* 1. Modal Controller */
+        function toggleModal(modalId) {
+            const modal = document.getElementById(modalId);
+            if (modal.classList.contains('show')) {
+                modal.classList.remove('show');
+                setTimeout(() => modal.style.display = 'none', 300);
+            } else {
+                modal.style.display = 'flex';
+                setTimeout(() => modal.classList.add('show'), 10);
+            }
+        }
+
+        /* 2. Quotes Collection & Logic */
+        const quotes = [
+            { text: "Simplicity is the ultimate sophistication.", author: "Leonardo da Vinci" },
+            { text: "He who has a why to live can bear almost any how.", author: "Friedrich Nietzsche" },
+            { text: "Quality is not an act, it is a habit.", author: "Aristotle" },
+            { text: "Do not wait to strike till the iron is hot; make it hot by striking.", author: "William Butler Yeats" },
+            { text: "The secret of getting ahead is getting started.", author: "Mark Twain" }
+        ];
+        let currentQuoteIndex = 0;
+
+        function nextQuote() {
+            currentQuoteIndex = (currentQuoteIndex + 1) % quotes.length;
+            const quoteEl = document.getElementById('quote-display');
+            const authorEl = document.getElementById('author-display');
+            
+            quoteEl.style.opacity = 0;
+            authorEl.style.opacity = 0;
+            
+            setTimeout(() => {
+                quoteEl.textContent = `"${quotes[currentQuoteIndex].text}"`;
+                authorEl.textContent = `— ${quotes[currentQuoteIndex].author}`;
+                quoteEl.style.opacity = 1;
+                authorEl.style.opacity = 1;
+            }, 250);
+        }
+
+        /* 3. Motivating Ideas Vault */
+        const motivationIdeas = [
+            {
+                title: "The 1% Rule",
+                body: "Small daily gains compound over time. Aim to be just 1% better every day to achieve monumental breakthroughs."
+            },
+            {
+                title: "Deep Focus (Monk Mode)",
+                body: "Cut notifications for 90 minutes. Uninterrupted deep work creates what average multi-taskers cannot match."
+            },
+            {
+                title: "Inverse Thinking",
+                body: "Instead of asking how to succeed, ask: 'What would guarantee failure?' Then relentlessly avoid those traps."
+            },
+            {
+                title: "Action Precedes Motivation",
+                body: "Do not wait for inspiration to begin. Start the physical act of working for 2 minutes, and the motivation will follow."
+            }
+        ];
+        let currentMotivationIndex = 0;
+
+        function nextMotivation() {
+            currentMotivationIndex = (currentMotivationIndex + 1) % motivationIdeas.length;
+            document.getElementById('motivation-title').textContent = motivationIdeas[currentMotivationIndex].title;
+            document.getElementById('motivation-body').textContent = motivationIdeas[currentMotivationIndex].body;
+        }
+
+        /* 4. Mini Reflex Game */
+                /* 4. Upgraded Precision Reflex & Reaction Game Engine */
+        let gameActive = false;
+        let score = 0;
+        let timeLeft = 15.0;
+        let gameTimerInterval = null;
+        let spawnTimestamp = 0;
+        let targetTimeout = null;
+
+        // Load Persistent Records from LocalStorage
+        let bestScore = parseInt(localStorage.getItem('elysium_high_score')) || 0;
+        let bestReactionTime = parseInt(localStorage.getItem('elysium_best_rt')) || null;
+
+        // UI Element References
+        const target = document.getElementById('gold-target');
+        const arena = document.getElementById('game-arena');
+        const timerDisplay = document.getElementById('game-timer');
+        const currentScoreDisplay = document.getElementById('current-score');
+        const lastRtDisplay = document.getElementById('last-rt');
+        const bestScoreDisplay = document.getElementById('best-score-display');
+        const bestRtDisplay = document.getElementById('best-rt-display');
+        const gameOverlay = document.getElementById('game-overlay');
+        const gamePrompt = document.getElementById('game-prompt');
+        const rankBadge = document.getElementById('rank-badge');
+        const startBtn = document.getElementById('start-game-btn');
+
+        // Render saved scores on load
+        function renderStoredData() {
+            bestScoreDisplay.textContent = bestScore;
+            bestRtDisplay.textContent = bestReactionTime ? bestReactionTime : '--';
+        }
+        renderStoredData();
+
+        function startGame() {
+            if (gameActive) return;
+
+            // Reset Round State
+            gameActive = true;
+            score = 0;
+            timeLeft = 15.0;
+            currentScoreDisplay.textContent = "0";
+            lastRtDisplay.textContent = "-- ms";
+            gameOverlay.style.display = "none";
+            startBtn.style.opacity = "0.5";
+            startBtn.style.pointerEvents = "none";
+
+            // Run 100ms Precision Timer
+            gameTimerInterval = setInterval(() => {
+                timeLeft -= 0.1;
+                timerDisplay.textContent = timeLeft > 0 ? timeLeft.toFixed(1) + "s" : "0.0s";
+
+                if (timeLeft <= 0) {
+                    endGame();
+                }
+            }, 100);
+
+            spawnTarget();
+        }
+
+        function spawnTarget() {
+            if (!gameActive) return;
+
+            const arenaRect = arena.getBoundingClientRect();
+            const padding = 20;
+            const maxX = arenaRect.width - 45 - padding;
+            const maxY = arenaRect.height - 45 - padding;
+
+            const randomX = Math.max(padding, Math.floor(Math.random() * maxX));
+            const randomY = Math.max(padding, Math.floor(Math.random() * maxY));
+
+            target.style.left = `${randomX}px`;
+            target.style.top = `${randomY}px`;
+            target.style.display = "block";
+            target.style.transform = "scale(1)";
+
+            // Start Reaction Clock
+            spawnTimestamp = performance.now();
+
+            // Auto-despawn target if clicked too slowly (dynamic difficulty)
+            clearTimeout(targetTimeout);
+            targetTimeout = setTimeout(() => {
+                if (gameActive) {
+                    target.style.display = "none";
+                    spawnTarget();
+                }
+            }, 1200);
+        }
+
+        target.addEventListener('mousedown', (e) => {
+            e.stopPropagation();
+            if (!gameActive) return;
+
+            // Compute exact reaction time
+            const reactionTime = Math.round(performance.now() - spawnTimestamp);
+            clearTimeout(targetTimeout);
+            target.style.display = "none";
+
+            // Update stats & visual feedback
+            lastRtDisplay.textContent = `${reactionTime} ms`;
+            
+            // Reaction scoring logic: faster reaction = more points
+            const speedBonus = Math.max(10, Math.floor(1000 - reactionTime));
+            score += speedBonus;
+            currentScoreDisplay.textContent = score;
+
+            // Check and update best reaction time
+            if (!bestReactionTime || reactionTime < bestReactionTime) {
+                bestReactionTime = reactionTime;
+                localStorage.setItem('elysium_best_rt', bestReactionTime);
+            }
+
+            // Spawn next after brief delay
+            setTimeout(spawnTarget, Math.floor(Math.random() * 250) + 100);
+        });
+
+        function endGame() {
+            gameActive = false;
+            clearInterval(gameTimerInterval);
+            clearTimeout(targetTimeout);
+
+            target.style.display = "none";
+            gameOverlay.style.display = "block";
+            startBtn.style.opacity = "1";
+            startBtn.style.pointerEvents = "auto";
+
+            // Save High Score
+            if (score > bestScore) {
+                bestScore = score;
+                localStorage.setItem('elysium_high_score', bestScore);
+            }
+
+            renderStoredData();
+
+            // Evaluate Tier Rank
+            let rank = "Initiate";
+            if (score > 12000) rank = "⚡ Grandmaster Reflex";
+            else if (score > 8000) rank = "⚔️ Elite Operative";
+            else if (score > 4000) rank = "🎯 Sharp Prodigy";
+
+            gamePrompt.innerHTML = `Round Over! Final Score: <strong>${score}</strong>`;
+            rankBadge.textContent = `Rank Achieved: ${rank}`;
+        }
+
+        function resetGameData() {
+            if (confirm("Are you sure you want to clear your high scores and records?")) {
+                localStorage.removeItem('elysium_high_score');
+                localStorage.removeItem('elysium_best_rt');
+                bestScore = 0;
+                bestReactionTime = null;
+                renderStoredData();
+                lastRtDisplay.textContent = "-- ms";
+                currentScoreDisplay.textContent = "0";
+                rankBadge.textContent = "";
+                gamePrompt.textContent = "Data cleared. Ready for a clean run.";
+            }
+        }
+    </script>
+</body>
+</html>
